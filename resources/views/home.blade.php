@@ -1,40 +1,52 @@
 @extends('layouts.app')
 
+@section('title', 'Free Water Checklist')
+
 @section('content')
 
-<div class="text-center">
+<div class="row justify-content-center">
 
-<img src="{{ asset('logo.png') }}" width="120">
+    <div class="col-lg-6 col-md-8">
 
-<h2 class="mt-4">
+        <div class="card shadow-lg border-0 rounded-4">
 
-FREE WATER CHECKLIST
+            <div class="card-body text-center p-5">
 
-</h2>
+                <img src="{{ asset('images/LOGO.PNG') }}"
+                     width="130"
+                     class="mb-4">
 
-<p>
+                <h2 class="fw-bold text-primary">
+                    FREE WATER CHECKLIST
+                </h2>
 
-Fuel Terminal Maos
+                <p class="text-muted mb-4">
+                    Fuel Terminal Maos
+                </p>
 
-</p>
+                <div class="d-grid gap-3">
 
-<div class="mt-5">
+                    <a href="{{ route('pemeriksaan.create') }}"
+                       class="btn btn-primary btn-lg rounded-3">
 
-<a href="{{ route('pemeriksaan.create') }}"
-class="btn btn-primary btn-lg">
+                        📝 Pemeriksaan Baru
 
-Pemeriksaan Baru
+                    </a>
 
-</a>
+                    <a href="{{ route('history') }}"
+                       class="btn btn-success btn-lg rounded-3">
 
-<a href="{{ route('history') }}"
-class="btn btn-success btn-lg">
+                        📋 Riwayat Pemeriksaan
 
-Riwayat Pemeriksaan
+                    </a>
 
-</a>
+                </div>
 
-</div>
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 
