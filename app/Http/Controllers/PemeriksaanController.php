@@ -15,37 +15,43 @@ class PemeriksaanController extends Controller
 
     public function store(Request $request)
 {
+
     // 1. Validasi data
-    $request->validate([
-        'nomor_polisi' => 'required',
-        'nama_amt'     => 'required',
-        'status'       => 'required',
-        'tanda_tangan' => 'required', 
+        $request->validate([
+        'nomor_polisi' => 'required|max:20',
+        'produk_1' => 'required',
+        'compartment_1' => 'required',
+        'status' => 'required',
+        'nama_amt' => 'required',
+        'tanda_tangan' => 'required',
     ]);
 
     try {
-        // 2. Simpan ke Database (Dibungkus di dalam try)
         Pemeriksaan::create([
-            'tanggal'       => date('Y-m-d'), 
-            'nomor_polisi'  => $request->nomor_polisi,
-            'jam_gate_in'   => date('H:i:s'), 
-            'compartment_1' => $request->compartment_1 ?? 'Tidak Ada Air',
-            'compartment_2' => $request->compartment_2 ?? 'Tidak Ada Air',
-            'compartment_3' => $request->compartment_3 ?? 'Tidak Ada Air',
-            'status'        => $request->status,
-            'nama_amt'      => $request->nama_amt,
-            'tanda_tangan'  => $request->tanda_tangan, 
-        ]);
+            'tanggal'       => now()->toDateString(),
+            'jam_gate_in'   => now()->format('H:i:s'),
+            'nomor_polisi'  => strtoupper($request->nomor_polisi),
 
-        // 3. Kembalikan ke halaman riwayat jika sukses
-        return redirect()->route('history')->with('success', 'Data pemeriksaan berhasil ditambahkan!');
+            'produk_1'      => $request->produk_1,
+            'compartment_1' => $request->compartment_1,
+
+            'produk_2'      => $request->produk_2,
+            'compartment_2' => $request->compartment_2,
+
+            'produk_3'      => $request->produk_3,
+            'compartment_3' => $request->compartment_3,
+
+            'status'        => $request->status,
+            'nama_amt'      => strtoupper($request->nama_amt),
+            'tanda_tangan'  => $request->tanda_tangan,
+        ]);
+        return redirect()->route('history')
+            ->with('success', 'Data pemeriksaan berhasil ditambahkan!');
 
     } catch (\Exception $e) {
-        // 4. Tangkap error jika database menolak datanya
-        return redirect()
-            ->back()
-            ->withInput()
-            ->with('error', 'Gagal menyimpan data: ' . $e->getMessage());
+
+        dd($e->getMessage());
+
     }
 }
 
@@ -95,25 +101,7 @@ class PemeriksaanController extends Controller
 
     return $pdf->stream('Berita-Acara-FreeWater-' . $tanggal . '.pdf');
 }
-    // Menampilkan halaman riwayat khusus admin
-public function adminHistory(Request $request)
-{
-    $tanggal = $request->get('tanggal', date('Y-m-d'));
-    $search = $request->get('search');
 
-    $query = Pemeriksaan::whereDate('tanggal', $tanggal);
-
-    if ($search) {
-        $query->where(function($q) use ($search) {
-            $q->where('nomor_polisi', 'like', "%{$search}%")
-              ->orWhere('nama_amt', 'like', "%{$search}%");
-        });
-    }
-
-    $data = $query->orderBy('jam_gate_in', 'desc')->get();
-
-    return view('pemeriksaan.admin_history', compact('data', 'tanggal'));
-}
 
 // Menghapus data pemeriksaan
 public function destroy($id)
@@ -122,5 +110,38 @@ public function destroy($id)
     $pemeriksaan->delete();
 
     return redirect()->route('admin.history')->with('success', 'Data berhasil dihapus!');
+}
+
+public function approve($id)
+{
+    $pemeriksaan = Pemeriksaan::findOrFail($id);
+    $pemeriksaan->update([
+        'is_approved' => true
+    ]);
+
+    return redirect()->back()->with('success', 'Pemeriksaan berhasil di-approve!');
+}
+
+public function adminHistory(Request $request)
+{
+    $query = Pemeriksaan::query();
+
+    // 1. Filter Tanggal
+    if ($request->filled('tanggal')) {
+        $query->whereDate('tanggal', $request->tanggal);
+    }
+
+    // 2. Search Nopol atau Nama AMT
+    if ($request->filled('search')) {
+        $search = $request->search;
+        $query->where(function($q) use ($search) {
+            $q->where('nomor_polisi', 'LIKE', "%{$search}%")
+              ->orWhere('nama_amt', 'LIKE', "%{$search}%");
+        });
+    }
+
+    $pemeriksaans = $query->latest()->get();
+
+    return view('pemeriksaan.admin_history', compact('pemeriksaans'));
 }
 }

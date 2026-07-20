@@ -18,59 +18,122 @@
             
             <!-- Judul Form dengan Ikon -->
             <h5 class="card-title text-primary fw-bold mb-4 d-flex align-items-center gap-2">
-                <i class="bi bi-card-heading fs-4"></i> PEMERIKSAAN FREE WATER
+                <i class="bi bi-card-heading fs-4"></i> DRY AND CLEAN
             </h5>
 
             <form method="POST" action="{{ route('pemeriksaan.store') }}">
                 @csrf
 
-                <!-- Baris 1: Tanggal, Jam, No Polisi -->
-                <div class="row g-3 mb-4">
-                    <div class="col-md-4">
-                        <label class="form-label fw-semibold text-secondary small">Tanggal</label>
-                        <div class="input-group">
-                            <input type="text" class="form-control bg-light" value="{{ date('d/m/Y') }}" readonly>
-                            <span class="input-group-text bg-light text-secondary"><i class="bi bi-calendar3"></i></span>
+                <!-- Nomor Polisi -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-secondary small">
+                        Nomor Polisi
+                    </label>
+
+                    <input
+                        type="text"
+                        name="nomor_polisi"
+                        class="form-control"
+                        placeholder="Contoh: R 1234 AB"
+                        value="{{ old('nomor_polisi') }}"
+                        required>
+                </div>
+
+                <!-- KOMPARTEMEN 1 -->
+                <div class="card mb-3 shadow-sm border-0 bg-light">
+                    <div class="card-body">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-fuel-pump-fill me-1"></i> Kompartemen 1</h6>
+                        
+                        <!-- Dropdown Pilih Produk -->
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-secondary">Produk</label>
+                            <select name="produk_1" class="form-select" required>
+                                <option value="" selected disabled>-- Pilih Produk BBM --</option>
+                                <option value="Pertalite">Pertalite</option>
+                                <option value="Pertamax">Pertamax</option>
+                                <option value="Pertamax Turbo">Pertamax Turbo</option>
+                                <option value="Biosolar">Biosolar</option>
+                                <option value="Dexlite">Dexlite</option>
+                                <option value="Pertamina Dex">Pertamina Dex</option>
+                            </select>
                         </div>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label fw-semibold text-secondary small">Jam Gate In</label>
-                        <div class="input-group">
-                            <input type="text" class="form-control bg-light" value="{{ date('H:i:s') }}" readonly>
-                            <span class="input-group-text bg-light text-secondary"><i class="bi bi-clock"></i></span>
+
+                        <!-- Pilihan Radio Free Water -->
+                        <div>
+                            <label class="form-label small fw-bold text-secondary d-block">Free Water</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="compartment_1" id="k1_no" value="Tidak Ada Air" checked>
+                                <label class="form-check-label small" for="k1_no">Tidak Ada Air</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="compartment_1" id="k1_yes" value="Ada Air">
+                                <label class="form-check-label small text-danger fw-bold" for="k1_yes">Ada Air</label>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label fw-semibold text-secondary small">Nomor Polisi</label>
-                        <input type="text" name="nomor_polisi" class="form-control" placeholder="Contoh: B 1234 XYZ" required>
                     </div>
                 </div>
 
-                <!-- Baris 2: Compartment 1, 2, 3 -->
-                <div class="row g-3 mb-4">
-                    <div class="col-md-4">
-                        <label class="form-label fw-semibold text-secondary small">Compartment 1 (Liter)</label>
-                        <select name="compartment_1" class="form-select" required>
-                            <option value="">Pilih status air</option>
-                            <option value="Ada Air">Ada Air</option>
-                            <option value="Tidak Ada Air">Tidak Ada Air</option>
-                        </select>
+                <!-- KOMPARTEMEN 2 -->
+                <div class="card mb-3 shadow-sm border-0 bg-light">
+                    <div class="card-body">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-fuel-pump-fill me-1"></i> Kompartemen 2</h6>
+                        
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-secondary">Produk</label>
+                            <select name="produk_2" class="form-select">
+                                <option value="" selected disabled>-- Pilih Produk BBM  --</option>
+                                <option value="Pertalite">Pertalite</option>
+                                <option value="Pertamax">Pertamax</option>
+                                <option value="Pertamax Turbo">Pertamax Turbo</option>
+                                <option value="Biosolar">Biosolar</option>
+                                <option value="Dexlite">Dexlite</option>
+                                <option value="Pertamina Dex">Pertamina Dex</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label small fw-bold text-secondary d-block">Free Water</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="compartment_2" id="k2_no" value="Tidak Ada Air" checked>
+                                <label class="form-check-label small" for="k2_no">Tidak Ada Air</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="compartment_2" id="k2_yes" value="Ada Air">
+                                <label class="form-check-label small text-danger fw-bold" for="k2_yes">Ada Air</label>
+                            </div>
+                        </div>
                     </div>
-                    <div class="col-md-4">
-                        <label class="form-label fw-semibold text-secondary small">Compartment 2 (Liter)</label>
-                        <select name="compartment_2" class="form-select" required>
-                            <option value="">Pilih status air</option>
-                            <option value="Ada Air">Ada Air</option>
-                            <option value="Tidak Ada Air">Tidak Ada Air</option>
-                        </select>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label fw-semibold text-secondary small">Compartment 3 (Liter)</label>
-                        <select name="compartment_3" class="form-select" required>
-                            <option value="">Pilih status air</option>
-                            <option value="Ada Air">Ada Air</option>
-                            <option value="Tidak Ada Air">Tidak Ada Air</option>
-                        </select>
+                </div>
+
+                <!-- KOMPARTEMEN 3 -->
+                <div class="card mb-3 shadow-sm border-0 bg-light">
+                    <div class="card-body">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-fuel-pump-fill me-1"></i> Kompartemen 3</h6>
+                        
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-secondary">Produk</label>
+                            <select name="produk_3" class="form-select">
+                                <option value="" selected disabled>-- Pilih Produk BBM  --</option>
+                                <option value="Pertalite">Pertalite</option>
+                                <option value="Pertamax">Pertamax</option>
+                                <option value="Pertamax Turbo">Pertamax Turbo</option>
+                                <option value="Biosolar">Biosolar</option>
+                                <option value="Dexlite">Dexlite</option>
+                                <option value="Pertamina Dex">Pertamina Dex</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label small fw-bold text-secondary d-block">Free Water</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="compartment_3" id="k3_no" value="Tidak Ada Air" checked>
+                                <label class="form-check-label small" for="k3_no">Tidak Ada Air</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="compartment_3" id="k3_yes" value="Ada Air">
+                                <label class="form-check-label small text-danger fw-bold" for="k3_yes">Ada Air</label>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -118,8 +181,15 @@
 
                 <!-- Tombol Aksi Bawah Form -->
                 <div class="d-flex justify-content-end gap-2">
-                    <button type="reset" class="btn btn-outline-secondary px-4 py-2"><i class="bi bi-x-lg me-1"></i> Reset</button>
-                    <button type="submit" class="btn btn-primary px-4 py-2 bg-gradient" style="background-color: #0b56a4;"><i class="bi bi-floppy-fill me-1"></i> Simpan Pemeriksaan</button>
+                    <!-- Tambahkan id="clear" pada tombol reset -->
+                    <button type="reset" id="clear" class="btn btn-outline-secondary px-4 py-2">
+                        <i class="bi bi-x-lg me-1"></i> Reset
+                    </button>
+                    
+                    <!-- Tambahkan id="btn-submit" pada tombol submit -->
+                    <button type="submit" id="btn-submit" class="btn btn-primary px-4 py-2 bg-gradient" style="background-color: #0b56a4;">
+                        <i class="bi bi-floppy-fill me-1"></i> Simpan Pemeriksaan
+                    </button>
                 </div>
 
             </form>
@@ -128,89 +198,61 @@
 </div>
 
 @push('scripts')
-<!-- 1. Memuat Library Signature Pad Langsung dari CDN JSDelivr -->
-<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
 
 <script>
-    // Pastikan kode baru dieksekusi setelah semua elemen HTML selesai di-load oleh HP
-    window.addEventListener('load', function() {
-        const canvas = document.getElementById('signature-pad');
-        const btnClear = document.getElementById('clear');
-        const form = document.querySelector('form');
-        const hiddenInput = document.getElementById('tanda_tangan');
+const canvas = document.getElementById('signature-pad');
+const signaturePad = new SignaturePad(canvas);
 
-        // Proteksi jika element tidak ditemukan agar tidak crash
-        if (!canvas) {
-            console.error("Elemen canvas #signature-pad tidak ditemukan!");
-            return;
-        }
+function resizeCanvas() {
+    const ratio = Math.max(window.devicePixelRatio || 1, 1);
 
-        // 2. Inisialisasi Signature Pad Murni
-        const signaturePad = new SignaturePad(canvas, {
-            minWidth: 1.5,
-            maxWidth: 4,
-            penColor: 'rgb(0, 0, 0)',
-            throttle: 0 // Membuat respon goresan jari di HP menjadi super instan
-        });
+    // Simpan data tanda tangan sementara sebelum canvas di-resize
+    const data = signaturePad.toData();
 
-        // 3. Fungsi Sakti Perbaikan Koordinat & Ukuran Layar HP
-        function sesuaikanUkuranKanvas() {
-            // Mengambil ukuran nyata pembungkus kanvas di layar HP
-            const lebarKotak = canvas.offsetWidth;
-            const tinggiKotak = canvas.offsetHeight;
-            
-            // Mengalikan dengan pixel ratio HP agar gambar tajam dan tidak meleset posisinya
-            const rasio = Math.max(window.devicePixelRatio || 1, 1);
-            
-            canvas.width = lebarKotak * rasio;
-            canvas.height = tinggiKotak * rasio;
-            canvas.getContext("2d").scale(rasio, rasio);
-            
-            const aksiHapus = function(e) {
-                e.preventDefault();
-                e.stopPropagation();
+    canvas.width = canvas.offsetWidth * ratio;
+    canvas.height = canvas.offsetHeight * ratio;
+    canvas.getContext("2d").scale(ratio, ratio);
 
-                signaturePad.clear();
-                hiddenInput.value = "";
+    signaturePad.clear(); // Bersihkan canvas secara internal
+    signaturePad.fromData(data); // Kembalikan coretan tanda tangan yang sudah dibuat!
+}
 
-                const placeholder = document.getElementById("sig-placeholder");
-                if (placeholder) {
-                    placeholder.style.display = "block";
-                }
-            };
-        }
+// Inisialisasi awal ukuran canvas
+resizeCanvas();
 
-        // Jalankan penyesuaian ukuran di awal dan saat layar HP berputar (Landscape/Portrait)
-        sesuaikanUkuranKanvas();
-        window.addEventListener("resize", sesuaikanUkuranKanvas);
-        window.addEventListener("orientationchange", sesuaikanUkuranKanvas);
+// Deteksi resize layar tanpa menghapus coretan
+window.addEventListener("resize", resizeCanvas);
 
-        // 4. FUNGSI TOMBOL HAPUS (Kunci Utama untuk Mobile)
-        if (btnClear) {
-            // Gunakan gabungan click dan touchstart dengan proteksi full
-            const aksiHapus = function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                signaturePad.clear();
-            };
+// Handler Submit Form (Mencegah Double Submit + Validasi Tanda Tangan)
+const form = document.querySelector("form");
+const submitBtn = document.getElementById("btn-submit");
 
-            btnClear.addEventListener('click', aksiHapus);
-            btnClear.addEventListener('touchstart', aksiHapus, { passive: false });
-        }
+form.addEventListener("submit", function(e) {
+    // 1. Cek apakah tanda tangan sudah diisi
+    if (signaturePad.isEmpty()) {
+        alert("Silakan isi tanda tangan terlebih dahulu.");
+        e.preventDefault();
+        return false;
+    }
 
-        // 5. PROSES VALIDASI KIRIM FORM
-        if (form) {
-            form.addEventListener('submit', function(e) {
-                if (signaturePad.isEmpty()) {
-                    alert("Silakan isi tanda tangan terlebih dahulu!");
-                    e.preventDefault();
-                } else if (hiddenInput) {
-                    // Masukkan hasil coretan tangan ke input hidden database
-                    hiddenInput.value = signaturePad.toDataURL('image/png');
-                }
-            });
-        }
-    });
+    // 2. Masukkan gambar Base64 tanda tangan ke input hidden
+    document.getElementById("tanda_tangan").value = signaturePad.toDataURL();
+
+    // 3. Matikan tombol simpan agar tidak bisa diklik berkali-kali
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Menyimpan Data...
+        `;
+    }
+});
+
+// Tombol hapus tanda tangan
+document.getElementById("clear").addEventListener("click", function() {
+    signaturePad.clear();
+});
 </script>
 @endpush
 @endsection

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title') - App Checklist</title>
+    <title>@yield('title', 'App Checklist')</title>
     
     <!-- Bootstrap 5 & Icons CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -30,7 +30,7 @@
             .main-content {
                 margin-left: 260px;
                 width: calc(100% - 260px);
-                padding: 30px;
+                padding: 25px;
             }
             .mobile-nav {
                 display: none !important;
@@ -46,13 +46,12 @@
                 margin-left: 0 !important;
                 width: 100% !important;
                 padding: 15px;
-                margin-top: 60px; /* Jarak agar konten tidak tertutup navbar atas */
+                margin-top: 60px; /* Jarak agar tidak tertutup navbar atas */
             }
             .mobile-nav {
                 display: flex !important;
                 background-color: #1e293b;
             }
-            /* Membuat tabel data agar bisa digeser (scrollable) ke kanan di HP, tidak merusak layout */
             .table-responsive {
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
@@ -85,7 +84,7 @@
     <!-- ========================================================= -->
     <!-- 1. NAVBAR ATAS: HANYA MUNCUL DI HP (MOBILE)               -->
     <!-- ========================================================= -->
-    <nav class="navbar navbar-dark fixed-top mobile-nav shadow-sm d-none">
+    <nav class="navbar navbar-dark fixed-top mobile-nav shadow-sm">
         <div class="container-fluid">
             <a class="navbar-brand d-flex align-items-center gap-2" href="#">
                 <img src="{{ asset('images/LOGO.PNG') }}" height="25" alt="Logo">
@@ -95,27 +94,44 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             
-            <!-- Cari menu mobile lama, lalu ubah menjadi seperti ini -->
             <div class="collapse navbar-collapse mt-2" id="mobileMenu">
                 <ul class="navbar-nav gap-1 pb-2">
-                    <li class="nav-item">
-                        <a href="{{ route('pemeriksaan.create') }}" class="nav-link {{ Request::is('pemeriksaan/create') ? 'active' : '' }}">
-                            <i class="bi bi-file-earmark-plus-fill"></i> Pemeriksaan Baru
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="{{ route('history') }}" class="nav-link {{ Request::is('history*') || Request::is('riwayat*') ? 'active' : '' }}">
-                            <i class="bi bi-clock-history"></i> Riwayat Pemeriksaan
-                        </a>
-                    </li>
-                    <!-- TAMBAHKAN LINK INI UNTUK ADMIN DI HP -->
-                    <li class="nav-item mt-2 border-top pt-2">
-                        <a href="{{ route('admin.history') }}" class="nav-link text-warning fw-bold {{ Request::is('admin*') ? 'active' : '' }}">
-                            <i class="bi bi-shield-lock-fill"></i> Login
-                        </a>
-                    </li>
+                    {{-- JIKA USER ADALAH ADMIN --}}
+                    @if(session()->has('is_admin') || Request::is('admin*'))
+                        <li class="nav-item">
+                            <span class="nav-link text-warning fw-bold">
+                                <i class="bi bi-shield-lock-fill"></i> Panel Admin
+                            </span>
+                        </li>
+                        <li class="nav-item mt-2 border-top pt-2">
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="btn btn-danger btn-sm w-100 fw-bold">
+                                    <i class="bi bi-box-arrow-left me-1"></i> Keluar Admin
+                                </button>
+                            </form>
+                        </li>
+                    {{-- JIKA USER ADALAH AMT (PUBLIK) --}}
+                    @else
+                        <li class="nav-item">
+                            <a href="{{ route('pemeriksaan.create') }}" class="nav-link {{ Request::is('pemeriksaan/create') ? 'active' : '' }}">
+                                <i class="bi bi-file-earmark-plus-fill"></i> Pemeriksaan Baru
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('history') }}" class="nav-link {{ Request::is('history*') || Request::is('riwayat*') ? 'active' : '' }}">
+                                <i class="bi bi-clock-history"></i> Riwayat Pemeriksaan
+                            </a>
+                        </li>
+                        <li class="nav-item mt-2 border-top pt-2">
+                            <a href="{{ route('login') }}" class="nav-link text-warning fw-bold">
+                                <i class="bi bi-shield-lock-fill"></i> Login Admin
+                            </a>
+                        </li>
+                    @endif
                 </ul>
             </div>
+        </div>
     </nav>
 
     <!-- ========================================================= -->
@@ -124,8 +140,8 @@
     <div class="sidebar shadow d-flex flex-column justify-content-between p-3">
         <div>
             <!-- Bagian Logo -->
-            <div class="px-2 py-4 text-center">
-                <img src="{{ asset('images/LOGO.PNG') }}" width="160" class="mb-2" alt="Logo">
+            <div class="px-2 py-3 text-center">
+                <img src="{{ asset('images/LOGO.PNG') }}" width="150" class="mb-2" alt="Logo">
                 <br>
                 <small class="text-white-50" style="letter-spacing: 0.5px;">App Checklist</small>
             </div>
@@ -134,24 +150,33 @@
             
             <!-- Menu Utama -->
             <ul class="nav flex-column gap-1 mt-3">
-                <li class="nav-item">
-                    <a href="{{ route('pemeriksaan.create') }}" class="nav-link {{ Request::is('pemeriksaan/create') ? 'active' : '' }}">
-                        <i class="bi bi-file-earmark-plus-fill fs-5"></i> Pemeriksaan Baru
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('history') }}" class="nav-link {{ Request::is('history*') || Request::is('riwayat*') ? 'active' : '' }}">
-                        <i class="bi bi-clock-history fs-5"></i> Riwayat Pemeriksaan
-                    </a>
-                </li>
+                {{-- JIKA ADMIN --}}
+                @if(session()->has('is_admin') || Request::is('admin*'))
+                    <li class="nav-item px-2 py-1">
+                        <span class="text-warning small fw-bold text-uppercase" style="letter-spacing: 1px;">
+                            <i class="bi bi-shield-lock-fill me-1"></i> Mode Admin
+                        </span>
+                    </li>
+                {{-- JIKA AMT (PUBLIK) --}}
+                @else
+                    <li class="nav-item">
+                        <a href="{{ route('pemeriksaan.create') }}" class="nav-link {{ Request::is('pemeriksaan/create') ? 'active' : '' }}">
+                            <i class="bi bi-file-earmark-plus-fill fs-5"></i> Pemeriksaan Baru
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('history') }}" class="nav-link {{ Request::is('history*') || Request::is('riwayat*') ? 'active' : '' }}">
+                            <i class="bi bi-clock-history fs-5"></i> Riwayat Pemeriksaan
+                        </a>
+                    </li>
+                @endif
             </ul>
         </div>
         
-        <!-- Cari bagian paling bawah sidebar lama, lalu ganti menjadi seperti ini -->
-        <!-- Cari bagian paling bawah sidebar lama di app.blade.php, lalu ganti dengan ini -->
-        <div class="p-2">
-            @if(session()->has('is_admin'))
-                <!-- Tombol jika statusnya sudah LOGIN Admin -->
+        <!-- Bagian Paling Bawah Sidebar -->
+        <div class="p-2 border-top border-secondary pt-3">
+            @if(session()->has('is_admin') || Request::is('admin*'))
+                <!-- Tombol jika statusnya LOGIN Admin -->
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
                     <button type="submit" class="btn btn-danger btn-sm w-100 d-flex align-items-center justify-content-center gap-2 fw-bold">
@@ -159,7 +184,7 @@
                     </button>
                 </form>
             @else
-                <!-- Tombol jika statusnya masih AMT biasa -->
+                <!-- Tombol jika statusnya AMT biasa -->
                 <a href="{{ route('login') }}" class="btn btn-sm btn-outline-secondary text-muted w-100 d-flex align-items-center justify-content-center gap-2" style="font-size: 11px; border-style: dashed;">
                     <i class="bi bi-person-fill-lock fs-6"></i> Login Admin
                 </a>
@@ -171,19 +196,14 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- 3. MAIN CONTENT: OTOMATIS MENYESUAIKAN UKURAN LAYAR       -->
+    <!-- 3. MAIN CONTENT                                            -->
     <!-- ========================================================= -->
     <div class="main-content">
-        <div class="container-fluid card shadow-sm bg-white p-4 rounded-3">
-            @yield('content')
-        </div>
+        @yield('content')
     </div>
 
     <!-- Bootstrap 5 JS Bundle CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- Memanggil cadangan app.js secara konvensional jika Vite dinonaktifkan -->
-    {{--<script src="{{ asset('js/app.js') }}"></script>--}}
     
     @stack('scripts')
 
