@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'App Checklist')</title>
+    <title>@yield('title', 'Web Checklist')</title>
     
     <!-- Bootstrap 5 & Icons CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -88,7 +88,7 @@
         <div class="container-fluid">
             <a class="navbar-brand d-flex align-items-center gap-2" href="#">
                 <img src="{{ asset('images/LOGO.PNG') }}" height="25" alt="Logo">
-                <span style="font-size: 14px; font-weight: 600;">App Checklist</span>
+                <span style="font-size: 14px; font-weight: 600;">Web Checklist</span>
             </a>
             <button class="navbar-toggler p-1 border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu">
                 <span class="navbar-toggler-icon"></span>
@@ -143,7 +143,7 @@
             <div class="px-2 py-3 text-center">
                 <img src="{{ asset('images/LOGO.PNG') }}" width="150" class="mb-2" alt="Logo">
                 <br>
-                <small class="text-white-50" style="letter-spacing: 0.5px;">App Checklist</small>
+                <small class="text-white-50" style="letter-spacing: 0.5px;">Web Checklist</small>
             </div>
             
             <hr class="text-white-50 opacity-25 my-2">

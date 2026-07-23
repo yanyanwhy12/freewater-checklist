@@ -9,41 +9,35 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('pemeriksaans', function (Blueprint $table) {
-
             $table->id();
-
             $table->date('tanggal');
-
             $table->time('jam_gate_in');
-
             $table->string('nomor_polisi');
+            $table->string('nama_amt');
 
-            $table->enum('compartment_1',[
-                'Ada Air',
-                'Tidak Ada Air'
-            ]);
+            // --- SECTION KOMPARTEMEN (Min 2, Max 3) ---
+            $table->enum('compartment_1', ['Not Dry & Clean', 'Dry & Clean']);
+            $table->string('foto_kompartemen_1'); // Wajib
 
-            $table->enum('compartment_2',[
-                'Ada Air',
-                'Tidak Ada Air'
-            ]);
+            $table->enum('compartment_2', ['Not Dry & Clean', 'Dry & Clean']);
+            $table->string('foto_kompartemen_2'); // Wajib
 
-            $table->enum('compartment_3',[
-                'Ada Air',
-                'Tidak Ada Air'
-            ]);
+            $table->enum('compartment_3', ['Not Dry & Clean', 'Dry & Clean'])->nullable(); // Opsional
+            $table->string('foto_kompartemen_3')->nullable(); // Opsional
 
-            $table->enum('status',[
+            // --- SECTION PRODUK (Dipisah dari kompartemen) ---
+            $table->string('nama_produk');
+            $table->string('kategori_produk')->nullable();
+            $table->text('catatan_produk')->nullable();
+
+            // --- SECTION STATUS & VERIFIKASI ---
+            $table->enum('status', [
                 'Layak Beroperasi',
                 'Tidak Layak Beroperasi'
             ]);
-
-            $table->string('nama_amt');
-
             $table->longText('tanda_tangan');
 
             $table->timestamps();
-
         });
     }
 

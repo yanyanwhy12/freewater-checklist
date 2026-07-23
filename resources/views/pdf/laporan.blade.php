@@ -123,7 +123,7 @@
                 <div class="header-left">
                     <div class="title-ba">
                         BERITA ACARA <br>
-                        CHECKLIST HARIAN PEMERIKSAAN FREE WATER MOBIL TANGKI
+                        CHECKLIST HARIAN PEMERIKSAAN DRY & CLEAN MOBIL TANGKI
                     </div>
                     <div class="info-ba">
                         <strong>Fuel/Integrated Terminal:</strong> Maos <br>
@@ -164,29 +164,29 @@
                         
                         <!-- Compartment 1 -->
                         <td style="text-align: left; padding-left: 6px;">
-                            <span class="cb">{!! $item->compartment_1 == 'Tidak Ada Air' ? '✓' : '&nbsp;' !!}</span>
-                            <span class="cb-label">Tidak ada air</span>
+                            <span class="cb">{!! $item->compartment_1 == 'Dry & Clean' ? '✓' : '&nbsp;' !!}</span>
+                            <span class="cb-label">Dry & Clean</span>
                             <br>
-                            <span class="cb">{!! $item->compartment_1 == 'Ada Air' ? '✓' : '&nbsp;' !!}</span>
-                            <span class="cb-label">Ada air</span>
+                            <span class="cb">{!! $item->compartment_1 == 'Not Dry & Clean' ? '✓' : '&nbsp;' !!}</span>
+                            <span class="cb-label">Not Dry & Clean</span>
                         </td>
 
                         <!-- Compartment 2 -->
                         <td style="text-align: left; padding-left: 6px;">
-                            <span class="cb">{!! $item->compartment_2 == 'Tidak Ada Air' ? '✓' : '&nbsp;' !!}</span>
-                            <span class="cb-label">Tidak ada air</span>
+                            <span class="cb">{!! $item->compartment_2 == 'Dry & Clean' ? '✓' : '&nbsp;' !!}</span>
+                            <span class="cb-label">Dry & Clean</span>
                             <br>
-                            <span class="cb">{!! $item->compartment_2 == 'Ada Air' ? '✓' : '&nbsp;' !!}</span>
-                            <span class="cb-label">Ada air</span>
+                            <span class="cb">{!! $item->compartment_2 == 'Not Dry & Clean' ? '✓' : '&nbsp;' !!}</span>
+                            <span class="cb-label">Not Dry & Clean</span>
                         </td>
 
                         <!-- Compartment 3 -->
                         <td style="text-align: left; padding-left: 6px;">
-                            <span class="cb">{!! $item->compartment_3 == 'Tidak Ada Air' ? '✓' : '&nbsp;' !!}</span>
-                            <span class="cb-label">Tidak ada air</span>
+                            <span class="cb">{!! $item->compartment_3 == 'Dry & Clean' ? '✓' : '&nbsp;' !!}</span>
+                            <span class="cb-label">Dry & Clean</span>
                             <br>
-                            <span class="cb">{!! $item->compartment_3 == 'Ada Air' ? '✓' : '&nbsp;' !!}</span>
-                            <span class="cb-label">Ada air</span>
+                            <span class="cb">{!! $item->compartment_3 == 'Not Dry & Clean' ? '✓' : '&nbsp;' !!}</span>
+                            <span class="cb-label">Not Dry & Clean</span>
                         </td>
 
                         <!-- Status -->
@@ -218,20 +218,20 @@
                         
                         <!-- Compartment 1 Empty -->
                         <td style="text-align: left; padding-left: 6px;">
-                            <span class="cb">&nbsp;</span><span class="cb-label">Tidak ada air</span><br>
-                            <span class="cb">&nbsp;</span><span class="cb-label">Ada air</span>
+                            <span class="cb">&nbsp;</span><span class="cb-label">Not Dry & Clean</span><br>
+                            <span class="cb">&nbsp;</span><span class="cb-label">Dry & Clean</span>
                         </td>
 
                         <!-- Compartment 2 Empty -->
                         <td style="text-align: left; padding-left: 6px;">
-                            <span class="cb">&nbsp;</span><span class="cb-label">Tidak ada air</span><br>
-                            <span class="cb">&nbsp;</span><span class="cb-label">Ada air</span>
+                            <span class="cb">&nbsp;</span><span class="cb-label">Not Dry & Clean</span><br>
+                            <span class="cb">&nbsp;</span><span class="cb-label">Dry & Clean</span>
                         </td>
 
                         <!-- Compartment 3 Empty -->
                         <td style="text-align: left; padding-left: 6px;">
-                            <span class="cb">&nbsp;</span><span class="cb-label">Tidak ada air</span><br>
-                            <span class="cb">&nbsp;</span><span class="cb-label">Ada air</span>
+                            <span class="cb">&nbsp;</span><span class="cb-label">Not Dry & Clean</span><br>
+                            <span class="cb">&nbsp;</span><span class="cb-label">Dry & Clean</span>
                         </td>
 
                         <!-- Status Empty -->

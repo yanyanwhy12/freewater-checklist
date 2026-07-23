@@ -13,17 +13,26 @@ class Pemeriksaan extends Model
 
     protected $fillable = [
     'tanggal',
-    'nomor_polisi',
     'jam_gate_in',
+    'nomor_polisi',
+    'nama_produk', // <-- Tambahkan ini
+    'produk_1',
     'compartment_1',
-    'produk_1', //
+    'foto_kompartemen_1',
+    'produk_2',
     'compartment_2',
-    'produk_2', //
-    'compartment_3',
+    'foto_kompartemen_2',
     'produk_3',
+    'compartment_3',
+    'foto_kompartemen_3',
     'status',
     'nama_amt',
     'tanda_tangan',
-    'is_approved'
+    'foto',
+    'is_approved',
+];
+
+protected $casts = [
+    'foto' => 'array', // Mengubah kolom foto menjadi array JSON
 ];
 }
