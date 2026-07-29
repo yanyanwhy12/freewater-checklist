@@ -54,8 +54,9 @@
                                 </select>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label fw-bold">Kompartemen 2 <span class="text-danger">*</span></label>
-                                <select name="compartment_2" class="form-select" required>
+                                <label class="form-label fw-bold">Kompartemen 2 <small class="text-muted fw-normal">(Opsional)</small></label>
+                                <select name="compartment_2" class="form-select">
+                                    <option value="">-- Pilih Jika Ada --</option>
                                     <option value="Dry & Clean" {{ old('compartment_2') == 'Dry & Clean' ? 'selected' : '' }}>Dry & Clean</option>
                                     <option value="Not Dry & Clean" {{ old('compartment_2') == 'Not Dry & Clean' ? 'selected' : '' }}>Not Dry & Clean</option>
                                 </select>
@@ -136,7 +137,7 @@
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <label class="form-label fw-bold text-secondary mb-0">
                                     <i class="bi bi-camera-fill me-1"></i>
-                                    Ambil Foto Pemeriksaan Kompartemen (Min: 2, Max: 3) <span class="text-danger">*</span>
+                                    Ambil Foto Pemeriksaan Kompartemen (Min: 1, Max: 3) <span class="text-danger">*</span>
                                 </label>
                                 <span id="photo-counter" class="badge bg-primary fs-6">0 / 3 Foto</span>
                             </div>
@@ -158,7 +159,7 @@
                                 <div id="hidden-photo-inputs"></div>
 
                                 <div id="min-photo-alert" class="alert alert-warning mt-3 mb-0 py-2 text-center" style="font-size: 0.875rem;">
-                                    <i class="bi bi-exclamation-triangle-fill me-1"></i> Wajib mengambil <strong>minimal 2 foto kompartemen</strong>.
+                                    <i class="bi bi-exclamation-triangle-fill me-1"></i> Wajib mengambil <strong>minimal 1 foto kompartemen</strong>.
                                 </div>
                             </div>
                         </div>
@@ -326,12 +327,12 @@ function renderPhotoGallery() {
         btnTakePhoto.innerHTML = '<i class="bi bi-camera-fill me-1"></i> Ambil Foto';
     }
 
-    if (capturedPhotos.length >= 2) {
+    if (capturedPhotos.length >= 1) {
         minAlert.classList.replace('alert-warning', 'alert-success');
-        minAlert.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i> Syarat minimal 2 foto kompartemen terpenuhi.';
+        minAlert.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i> Syarat minimal 1 foto kompartemen terpenuhi.';
     } else {
         minAlert.classList.replace('alert-success', 'alert-warning');
-        minAlert.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i> Wajib mengambil <strong>minimal 2 foto kompartemen</strong>.';
+        minAlert.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i> Wajib mengambil <strong>minimal 1 foto kompartemen</strong>.';
     }
 }
 
@@ -354,8 +355,8 @@ const submitBtn = document.getElementById("btn-submit");
 
 if (form) {
     form.addEventListener("submit", function(e) {
-        if (capturedPhotos.length < 2) {
-            alert("Silakan ambil minimal 2 foto kompartemen terlebih dahulu!");
+        if (capturedPhotos.length < 1) {
+            alert("Silakan ambil minimal 1 foto kompartemen terlebih dahulu!");
             e.preventDefault();
             return false;
         }

@@ -201,26 +201,30 @@
                 <h6 class="fw-bold mb-3 text-secondary">
                     <i class="bi bi-box-seam me-1"></i> Detail Produk & Hasil Inspeksi Water Free:
                 </h6>
-                
+
                 <div class="table-responsive mb-3">
                     <table class="table table-bordered table-sm align-middle text-center mb-0">
                         <thead class="table-light">
                             <tr>
                                 <th style="width: 25%;">Kompartemen</th>
                                 <th style="width: 40%;">Nama Produk</th>
-                                <th style="width: 35%;">Status Air (Water Free)</th>
+                                <th style="width: 35%;">Status</th>
                             </tr>
                         </thead>
                         <tbody>
+                            <!-- Kompartemen 1 (Selalu Tampil) -->
                             <tr>
                                 <td class="fw-bold text-primary">Kompartemen 1</td>
-                                <td class="fw-semibold">{{ $item->produk_1 ?? '-' }}</td>
+                                <td class="fw-semibold">{{ $item->produk_1 ?? $item->nama_produk ?? '-' }}</td>
                                 <td>
                                     <span class="badge {{ $item->compartment_1 == 'Not Dry & Clean' ? 'bg-danger' : 'bg-success' }} px-3 py-1">
                                         {{ $item->compartment_1 ?? 'Belum Diperiksa' }}
                                     </span>
                                 </td>
                             </tr>
+
+                            <!-- Kompartemen 2 (Hanya Tampil Jika Produk/Status Diisi) -->
+                            @if(($item->produk_2 && $item->produk_2 != '-') || ($item->compartment_2 && $item->compartment_2 != '-'))
                             <tr>
                                 <td class="fw-bold text-primary">Kompartemen 2</td>
                                 <td class="fw-semibold">{{ $item->produk_2 ?? '-' }}</td>
@@ -230,7 +234,10 @@
                                     </span>
                                 </td>
                             </tr>
-                            @if($item->produk_3 || $item->compartment_3)
+                            @endif
+
+                            <!-- Kompartemen 3 (Hanya Tampil Jika Produk/Status Diisi) -->
+                            @if(($item->produk_3 && $item->produk_3 != '-') || ($item->compartment_3 && $item->compartment_3 != '-'))
                             <tr>
                                 <td class="fw-bold text-primary">Kompartemen 3</td>
                                 <td class="fw-semibold">{{ $item->produk_3 ?? '-' }}</td>
@@ -247,7 +254,7 @@
 
                 <!-- Status Kelayakan -->
                 <div class="p-2 border rounded bg-light d-flex justify-content-between align-items-center mb-4">
-                    <span class="fw-semibold text-secondary">Status Kelayakan Ops:</span>
+                    <span class="fw-semibold text-secondary">Status Kelayakan:</span>
                     <span class="badge {{ $item->status == 'Layak Beroperasi' ? 'bg-success' : 'bg-danger' }} fs-6">
                         {{ $item->status }}
                     </span>
